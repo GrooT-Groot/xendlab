@@ -8,6 +8,14 @@ use App\Http\Controllers\Api\Staff\JobOrderItemController as StaffJobOrderItemCo
 use App\Http\Controllers\Api\Staff\TestParameterController as StaffTestParameterController;
 use App\Http\Controllers\Api\Staff\UserController as StaffUserController;
 
+
+Route::get('/', function () {
+    return response()->json([
+        "app_name" => config('app.name'),
+        "app_env" => config('app.env')
+    ]);
+});
+
 Route::get('/test-parameters', [TestParameterController::class, 'index']);
 Route::post('/job-orders', [JobOrderController::class, 'store']);
 

@@ -13,7 +13,7 @@ class TestParameterController extends Controller
      */
     public function index()
     {
-        return response()->json(\App\Models\TestParameter::all());
+        return response()->json(TestParameter::all());
     }
 
     /**
@@ -27,7 +27,7 @@ class TestParameterController extends Controller
             'price' => 'required|numeric|min:0',
         ]);
 
-        return response()->json(\App\Models\TestParameter::create($data), 201);
+        return response()->json(TestParameter::create($data), 201);
     }
 
     /**
@@ -35,7 +35,7 @@ class TestParameterController extends Controller
      */
     public function show(string $id)
     {
-        return response()->json(\App\Models\TestParameter::findOrFail($id));
+        return response()->json(TestParameter::findOrFail($id));
     }
 
     /**
@@ -49,7 +49,7 @@ class TestParameterController extends Controller
             'price' => 'required|numeric|min:0',
         ]);
 
-        $testParameter = \App\Models\TestParameter::findOrFail($id);
+        $testParameter = TestParameter::findOrFail($id);
         $testParameter->update($data);
         return response()->json($testParameter);
     }

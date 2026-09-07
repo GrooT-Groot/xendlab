@@ -4,14 +4,13 @@ namespace App\Http\Controllers\Api\Public;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Models\JobOrder;
+use App\Models\JobOrderItem;
+// use Illuminate\Support\Facades\Validator;
 
 class JobOrderController extends Controller
 {
-    <?php
-use App\Models\JobOrder;
-use App\Models\JobOrderItem;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Validator;
+
 
 public function store(Request $request)
 {

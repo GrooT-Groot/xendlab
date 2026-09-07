@@ -27,7 +27,7 @@ class UserController extends Controller
             'name' => 'required|string',
             'email' => 'required|email|unique:users,email',
             'password' => 'required|string|min:8',
-            'role' => 'required|in:tester, administrator',
+            'role' => 'required|in:tester,administrator',
         ]);
 
         $data['password'] = Hash::make($data['password']);
@@ -62,7 +62,9 @@ class UserController extends Controller
         } else {
             $data['password'] = Hash::make($data['password']);
         }
+
         $user->update($data);
+        
         return response()->json($user);
     }
 
